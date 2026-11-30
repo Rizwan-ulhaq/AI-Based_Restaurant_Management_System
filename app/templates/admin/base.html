@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>{% block title %}Admin - Restaurant Management System{% endblock %}</title>
+  <link href="/static/img/favicon.png" rel="icon">
+  <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/css/admin.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="/admin" class="brand">Restaurantly</a>
+      <p class="signed-in">Signed in as {{ user.name }}</p>
+      <nav>
+        <a href="/admin"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="/admin/categories"><i class="bi bi-tags"></i> Categories</a>
+        <a href="/admin/items"><i class="bi bi-card-list"></i> Menu Items</a>
+        <a href="/admin/chefs"><i class="bi bi-people"></i> Chefs</a>
+        <a href="/admin/blogs"><i class="bi bi-journal-text"></i> Blogs</a>
+        <a href="/admin/reservations"><i class="bi bi-calendar-check"></i> Reservations</a>
+        <a href="/admin/insights"><i class="bi bi-graph-up"></i> Insights</a>
+        <a href="/" target="_blank"><i class="bi bi-globe"></i> View Website</a>
+        <a href="/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!-- Specials Section -->
+<section id="specials" class="specials section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Specials</h2>
+    <p>Check Our Specials</p>
+  </div><!-- End Section Title -->
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row">
+      <div class="col-lg-3">
+        <ul class="nav nav-tabs flex-column">
+          {% for item, image in specials %}
+          <li class="nav-item">
+            <a class="nav-link{% if loop.first %} active show{% endif %}" data-bs-toggle="tab" href="#specials-tab-{{ loop.index }}">{{ item.name }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-9 mt-4 mt-lg-0">
+        <div class="tab-content">
+          {% for item, image in specials %}
+          <div class="tab-pane{% if loop.first %} active show{% endif %}" id="specials-tab-{{ loop.index }}">
+            <div class="row">
+              <div class="col-lg-8 details order-2 order-lg-1">
+                <h3>{{ item.name }}</h3>
+                <p class="fst-italic">{{ item.price_display }} - {{ item.category.name }}</p>
+                <p>{{ item.description }}</p>
+                <p>Prepared to order in our kitchen and served with the house accompaniments of the day. Ask the team about today's serving suggestions.</p>
+              </div>
+              <div class="col-lg-4 text-center order-1 order-lg-2">
+                <img src="/static/{{ image }}" alt="{{ item.name }}" class="img-fluid">
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section><!-- /Specials Section -->

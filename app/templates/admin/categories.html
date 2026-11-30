@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %}
+{% block title %}Categories - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Categories</h1>
+
+<div class="card mb-4">
+  <div class="card-header">Add a category</div>
+  <div class="card-body">
+    <form action="/admin/categories" method="post" class="row g-2">
+      <div class="col-md-8">
+        <input type="text" class="form-control" name="name" placeholder="Category name" required>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-dark w-100">Add Category</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0 align-middle">
+      <thead><tr><th>#</th><th>Name</th><th>Items</th><th>Rename</th><th></th></tr></thead>
+      <tbody>
+        {% for cat in categories %}
+        <tr>
+          <td>{{ cat.id }}</td>
+          <td>{{ cat.name }}</td>
+          <td>{{ cat.items|length }}</td>
+          <td>
+            <form action="/admin/categories/{{ cat.id }}" method="post" class="d-flex gap-2">
+              <input type="text" class="form-control form-control-sm" name="name" value="{{ cat.name }}" required>
+              <button type="submit" class="btn btn-outline-dark btn-sm">Save</button>
+            </form>
+          </td>
+          <td class="text-end">
+            <form action="/admin/categories/{{ cat.id }}/delete" method="post">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

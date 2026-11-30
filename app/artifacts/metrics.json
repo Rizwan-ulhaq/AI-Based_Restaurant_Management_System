@@ -1,0 +1,12 @@
+{
+  "demand_forecast": {
+    "gradient_boosting_mae": 6.417,
+    "neural_network_mae": 6.441,
+    "training_rows": 5110
+  },
+  "noshow_estimate": {
+    "logistic_regression_auc": 0.691,
+    "neural_network_auc": 0.532,
+    "training_rows": 4000
+  }
+}

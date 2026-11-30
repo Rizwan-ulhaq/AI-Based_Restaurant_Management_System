@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Login - Restaurant Management System{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+  <div class="container" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-7">
+        <div class="auth-card" id="auth-card" data-mode="{{ mode }}">
+
+          <div class="d-flex mb-4" role="tablist" aria-label="Login or register">
+            <button type="button" id="tab-login" class="btn w-50 me-2 {% if mode == 'login' %}btn-dark{% else %}btn-outline-dark{% endif %}">Login</button>
+            <button type="button" id="tab-register" class="btn w-50 {% if mode == 'register' %}btn-dark{% else %}btn-outline-dark{% endif %}">Register</button>
+          </div>
+
+          <div id="form-login" {% if mode != 'login' %}hidden{% endif %}>
+            <h2 class="text-center mb-4">Welcome back</h2>
+            {% if login_error %}
+            <div class="alert alert-danger">{{ login_error }}</div>
+            {% endif %}
+            <form action="/login" method="post">
+              <div class="mb-3">
+                <label class="form-label" for="login-email">Email</label>
+                <input type="email" class="form-control" id="login-email" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="login-password">Password</label>
+                <input type="password" class="form-control" id="login-password" name="password" required>
+              </div>
+              <button type="submit" class="btn btn-dark w-100">Login</button>
+            </form>
+            <p class="text-center mt-3 mb-0">No account yet? <a href="#" id="go-register">Register</a></p>
+          </div>
+
+          <div id="form-register" {% if mode != 'register' %}hidden{% endif %}>
+            <h2 class="text-center mb-4">Create an account</h2>
+            {% if register_error %}
+            <div class="alert alert-danger">{{ register_error }}</div>
+            {% endif %}
+            <form action="/register" method="post">
+              <div class="mb-3">
+                <label class="form-label" for="register-name">Name</label>
+                <input type="text" class="form-control" id="register-name" name="name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="register-email">Email</label>
+                <input type="email" class="form-control" id="register-email" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="register-password">Password</label>
+                <input type="password" class="form-control" id="register-password" name="password" required>
+              </div>
+              <button type="submit" class="btn btn-dark w-100">Register</button>
+            </form>
+            <p class="text-center mt-3 mb-0">Already registered? <a href="#" id="go-login">Login</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/auth.js"></script>
+{% endblock %}

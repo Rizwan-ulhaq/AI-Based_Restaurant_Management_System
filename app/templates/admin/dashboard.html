@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4 col-xl-2">
+    <div class="stat-card"><span class="stat-num">{{ counts.categories }}</span><span class="stat-label">Categories</span></div>
+  </div>
+  <div class="col-md-4 col-xl-2">
+    <div class="stat-card"><span class="stat-num">{{ counts.menu_items }}</span><span class="stat-label">Menu Items</span></div>
+  </div>
+  <div class="col-md-4 col-xl-2">
+    <div class="stat-card"><span class="stat-num">{{ counts.chefs }}</span><span class="stat-label">Chefs</span></div>
+  </div>
+  <div class="col-md-4 col-xl-2">
+    <div class="stat-card"><span class="stat-num">{{ counts.blogs }}</span><span class="stat-label">Blog Posts</span></div>
+  </div>
+  <div class="col-md-4 col-xl-2">
+    <div class="stat-card"><span class="stat-num">{{ counts.reservations }}</span><span class="stat-label">Reservations</span></div>
+  </div>
+  <div class="col-md-4 col-xl-2">
+    <div class="stat-card"><span class="stat-num">{{ counts.messages }}</span><span class="stat-label">Messages</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">Upcoming reservations</div>
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Guest</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for res in upcoming %}
+        <tr>
+          <td>{{ res.name }}</td><td>{{ res.date }}</td><td>{{ res.time }}</td>
+          <td>{{ res.guests }}</td><td>{{ res.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">No upcoming reservations.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

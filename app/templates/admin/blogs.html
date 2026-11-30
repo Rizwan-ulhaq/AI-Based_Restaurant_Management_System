@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% block title %}Blogs - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Blogs</h1>
+
+<div class="card mb-4">
+  <div class="card-header">{{ 'Edit post' if editing else 'Add a post' }}</div>
+  <div class="card-body">
+    <form action="/admin/blogs" method="post" class="row g-2">
+      <input type="hidden" name="blog_id" value="{{ editing.id if editing else 0 }}">
+      <div class="col-md-6">
+        <input type="text" class="form-control" name="title" placeholder="Title" required value="{{ editing.title if editing else '' }}">
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="author" placeholder="Author" value="{{ editing.author if editing else '' }}">
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="image" placeholder="Image path" value="{{ editing.image if editing else '' }}">
+      </div>
+      <div class="col-md-12">
+        <textarea class="form-control" name="content" rows="6" placeholder="Post content (blank line between paragraphs)" required>{{ editing.content if editing else '' }}</textarea>
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-dark w-100">{{ 'Save Changes' if editing else 'Add Post' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0 align-middle">
+      <thead><tr><th>Title</th><th>Author</th><th>Posted</th><th></th></tr></thead>
+      <tbody>
+        {% for blog in blogs %}
+        <tr>
+          <td><a href="/blogs/{{ blog.slug }}" target="_blank">{{ blog.title }}</a></td>
+          <td>{{ blog.author }}</td>
+          <td>{{ blog.created_at.strftime('%d %b, %Y') }}</td>
+          <td class="text-end">
+            <a href="/admin/blogs/{{ blog.id }}/edit" class="btn btn-outline-dark btn-sm">Edit</a>
+            <form action="/admin/blogs/{{ blog.id }}/delete" method="post" class="d-inline">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

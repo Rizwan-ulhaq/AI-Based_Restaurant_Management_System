@@ -1,0 +1,101 @@
+/* Admin area layout and components. */
+
+body {
+  background: #f4f5f7;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #14151a;
+  color: #d7d7d7;
+  padding: 24px 16px;
+}
+
+.admin-sidebar .brand {
+  display: block;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.admin-sidebar .signed-in {
+  color: #9a9a9a;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.admin-sidebar nav a {
+  display: block;
+  color: #d7d7d7;
+  text-decoration: none;
+  padding: 9px 10px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+
+.admin-sidebar nav a:hover {
+  background: #23242b;
+  color: #ffffff;
+}
+
+.admin-sidebar nav a i {
+  margin-right: 8px;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 28px;
+  min-width: 0;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  height: 100%;
+}
+
+.stat-num {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  color: #14151a;
+}
+
+.stat-label {
+  color: #6c757d;
+  font-size: 13px;
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+  }
+}

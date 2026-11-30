@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ blog.title }} - Restaurant Management System{% endblock %}
+{% block body_class %}blog-page{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="mb-2">{{ blog.title }}</h1>
+        <p class="text-muted">Published on {{ blog.created_at.strftime('%d %b, %Y') }} by {{ blog.author }}</p>
+        <img src="/static/{{ blog.image }}" alt="{{ blog.title }}" class="img-fluid rounded mb-4">
+        {% for para in paragraphs %}
+        <p>{{ para }}</p>
+        {% endfor %}
+        <a href="/blogs" class="btn btn-outline-light mt-3">Back to all posts</a>
+      </div>
+    </div>
+
+    {% if others %}
+    <div class="row mt-5">
+      <div class="col-12"><h3 class="mb-4">More from the blog</h3></div>
+      {% for post in others %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="/static/{{ post.image }}" class="card-img-top" alt="{{ post.title }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ post.title }}</h5>
+            <a href="/blogs/{{ post.slug }}" class="btn btn-outline-dark btn-sm">Read More</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

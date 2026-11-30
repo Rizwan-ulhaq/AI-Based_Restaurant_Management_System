@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block title %}Reservations - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Reservations</h1>
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0 align-middle">
+      <thead>
+        <tr><th>Guest</th><th>Contact</th><th>Date</th><th>Time</th><th>Guests</th><th>No-show risk</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for res in reservations %}
+        <tr>
+          <td>{{ res.name }}</td>
+          <td>{{ res.email }}<br><span class="text-muted">{{ res.phone }}</span></td>
+          <td>{{ res.date }}</td>
+          <td>{{ res.time }}</td>
+          <td>{{ res.guests }}</td>
+          <td>{% if res.no_show_risk is not none %}{{ (res.no_show_risk * 100)|round|int }}%{% else %}-{% endif %}</td>
+          <td>
+            <form action="/admin/reservations/{{ res.id }}/status" method="post" class="d-flex gap-2">
+              <select class="form-select form-select-sm" name="status">
+                {% for s in ['pending', 'confirmed', 'no_show', 'done'] %}
+                <option value="{{ s }}" {% if res.status == s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-outline-dark btn-sm">Set</button>
+            </form>
+          </td>
+          <td class="text-end">
+            <form action="/admin/reservations/{{ res.id }}/delete" method="post">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted">No reservations yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

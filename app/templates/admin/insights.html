@@ -1,0 +1,116 @@
+{% extends "admin/base.html" %}
+{% block title %}Insights - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Insights</h1>
+<p class="text-muted">Working numbers for planning the kitchen and the dining room, worked out from booking patterns and past orders.</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span class="stat-num">{{ total_expected }}</span>
+      <span class="stat-label">Expected orders for {{ forecast_date }}</span>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span class="stat-num">{{ avg_risk }}%</span>
+      <span class="stat-label">Average no-show risk on upcoming bookings</span>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span class="stat-num">{{ sentiment_counts.positive }} / {{ sentiment_counts.neutral }} / {{ sentiment_counts.negative }}</span>
+      <span class="stat-label">Guest messages: positive / neutral / negative</span>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Expected demand - {{ forecast_date }}</div>
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Dish</th><th class="text-end">Expected orders</th></tr></thead>
+          <tbody>
+            {% for row in forecast %}
+            <tr><td>{{ row.item }}</td><td class="text-end">{{ row.predicted_orders }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Most popular dishes</div>
+      <div class="card-body">
+        <ol class="mb-0">
+          {% for row in popular %}
+          <li><strong>{{ row.item }}</strong> - about {{ row.predicted_orders }} orders expected tomorrow</li>
+          {% endfor %}
+        </ol>
+        <hr>
+        <p class="mb-0 text-muted">Stock and prep for tomorrow should be planned around the dishes at the top of the demand list.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Upcoming bookings - no-show estimate</div>
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Guest</th><th>When</th><th>Guests</th><th class="text-end">No-show risk</th></tr></thead>
+          <tbody>
+            {% for row in risk_rows %}
+            <tr>
+              <td>{{ row.reservation.name }}</td>
+              <td>{{ row.reservation.date }} {{ row.reservation.time }}</td>
+              <td>{{ row.reservation.guests }}</td>
+              <td class="text-end">{{ row.risk }}%</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">No upcoming bookings.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">What guests are saying</div>
+      <div class="card-body">
+        {% for msg in recent_messages %}
+        <div class="mb-3">
+          <strong>{{ msg.name }}</strong>
+          <span class="badge bg-{{ 'success' if msg.sentiment == 'positive' else 'danger' if msg.sentiment == 'negative' else 'secondary' }}">{{ msg.sentiment }}</span>
+          <p class="mb-0">{{ msg.message }}</p>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No guest messages yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if metrics %}
+<div class="card mt-3">
+  <div class="card-header">How the numbers are worked out</div>
+  <div class="card-body text-muted">
+    <p class="mb-1">
+      Demand is forecast with a gradient boosting model
+      {% if metrics.demand_forecast %}(average error {{ metrics.demand_forecast.gradient_boosting_mae }} orders on held-out data; a neural network trained on the same data reached {{ metrics.demand_forecast.neural_network_mae }}){% endif %}.
+      The no-show estimate averages a logistic regression with a neural network
+      {% if metrics.noshow_estimate %}(held-out AUC {{ metrics.noshow_estimate.logistic_regression_auc }} and {{ metrics.noshow_estimate.neural_network_auc }}){% endif %}.
+      Retrain any time with <code>python train_models.py</code>.
+    </p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

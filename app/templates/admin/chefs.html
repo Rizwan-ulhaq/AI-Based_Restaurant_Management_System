@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% block title %}Chefs - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Chefs</h1>
+
+<div class="card mb-4">
+  <div class="card-header">{{ 'Edit chef' if editing else 'Add a chef' }}</div>
+  <div class="card-body">
+    <form action="/admin/chefs" method="post" class="row g-2">
+      <input type="hidden" name="chef_id" value="{{ editing.id if editing else 0 }}">
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="name" placeholder="Name" required value="{{ editing.name if editing else '' }}">
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="specialty" placeholder="Specialty" value="{{ editing.specialty if editing else '' }}">
+      </div>
+      <div class="col-md-2">
+        <input type="number" min="0" class="form-control" name="experience_years" placeholder="Years of experience" value="{{ editing.experience_years if editing else '' }}">
+      </div>
+      <div class="col-md-2">
+        <input type="text" class="form-control" name="image" placeholder="Image path" value="{{ editing.image if editing else '' }}">
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-dark w-100">{{ 'Save Changes' if editing else 'Add Chef' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0 align-middle">
+      <thead><tr><th>Photo</th><th>Name</th><th>Specialty</th><th>Experience</th><th></th></tr></thead>
+      <tbody>
+        {% for chef in chefs %}
+        <tr>
+          <td><img src="/static/{{ chef.image }}" alt="{{ chef.name }}" class="thumb"></td>
+          <td>{{ chef.name }}</td>
+          <td>{{ chef.specialty }}</td>
+          <td>{{ chef.experience_years }} years</td>
+          <td class="text-end">
+            <a href="/admin/chefs/{{ chef.id }}/edit" class="btn btn-outline-dark btn-sm">Edit</a>
+            <form action="/admin/chefs/{{ chef.id }}/delete" method="post" class="d-inline">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

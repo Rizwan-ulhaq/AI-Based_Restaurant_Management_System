@@ -1,0 +1,42 @@
+/* Site additions on top of the template stylesheet (css/main.css):
+   account pages and spacing for pages without a hero section. */
+
+.auth-section {
+  padding-top: 160px;
+}
+
+.auth-card {
+  background: #ffffff;
+  color: #212529;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h2 {
+  font-family: "Playfair Display", serif;
+  color: #212529;
+}
+
+.auth-card .form-label {
+  color: #212529;
+}
+
+.blog-page .section:first-child {
+  padding-top: 160px;
+}
+
+.blog-page p.text-muted {
+  color: #b8b2a7 !important;
+}
+
+.blogs .card {
+  border: none;
+}
+
+.blogs .card-img-top,
+.blog-page .card-img-top {
+  height: 220px;
+  object-fit: cover;
+}

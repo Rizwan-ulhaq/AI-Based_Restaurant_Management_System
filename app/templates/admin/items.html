@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+{% block title %}Menu Items - Restaurant Management System{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Menu Items</h1>
+
+<div class="card mb-4">
+  <div class="card-header">{{ 'Edit item' if editing else 'Add an item' }}</div>
+  <div class="card-body">
+    <form action="/admin/items" method="post" class="row g-2">
+      <input type="hidden" name="item_id" value="{{ editing.id if editing else 0 }}">
+      <div class="col-md-4">
+        <input type="text" class="form-control" name="name" placeholder="Item name" required value="{{ editing.name if editing else '' }}">
+      </div>
+      <div class="col-md-2">
+        <input type="number" step="1" min="0" class="form-control" name="price" placeholder="Price" required value="{{ editing.price|int if editing else '' }}">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="category_id" required>
+          {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if editing and editing.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="image" placeholder="Image path, e.g. img/dishes/biryani.jpg" value="{{ editing.image if editing else '' }}">
+      </div>
+      <div class="col-md-9">
+        <input type="text" class="form-control" name="description" placeholder="Description" value="{{ editing.description if editing else '' }}">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-dark w-100">{{ 'Save Changes' if editing else 'Add Item' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0 align-middle">
+      <thead><tr><th>Photo</th><th>Name</th><th>Category</th><th>Price</th><th></th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><img src="/static/{{ item.image }}" alt="{{ item.name }}" class="thumb"></td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.category.name if item.category else '-' }}</td>
+          <td>{{ item.price_display }}</td>
+          <td class="text-end">
+            <a href="/admin/items/{{ item.id }}/edit" class="btn btn-outline-dark btn-sm">Edit</a>
+            <form action="/admin/items/{{ item.id }}/delete" method="post" class="d-inline">
+              <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
